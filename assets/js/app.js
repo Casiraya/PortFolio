@@ -194,6 +194,17 @@ Moving into Week 2, my focus shifts to comprehensive end-to-end testing of both 
             } else if (trimmed.startsWith('//')) {
                 flushParagraph();
                 htmlParts.push(`<h3>${escapeHtml(trimmed)}</h3>`);
+            } else if (trimmed.startsWith('- ')) {
+                flushParagraph();
+                let itemText = escapeHtml(trimmed.slice(2).trim());
+                itemText = itemText.replace(/`([^`]+)`/g, '<code>$1</code>');
+                itemText = itemText.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+                const prev = htmlParts[htmlParts.length - 1];
+                if (prev && prev.startsWith('<ul>')) {
+                    htmlParts[htmlParts.length - 1] = prev.replace('</ul>', `<li>${itemText}</li></ul>`);
+                } else {
+                    htmlParts.push(`<ul><li>${itemText}</li></ul>`);
+                }
             } else {
                 paragraphBuffer.push(trimmed);
             }
@@ -201,6 +212,45 @@ Moving into Week 2, my focus shifts to comprehensive end-to-end testing of both 
         flushParagraph();
 
         return htmlParts.join('\n');
+    }
+
+    function estimateReadTime(text) {
+        const words = String(text || '').trim().split(/\s+/).filter(Boolean).length;
+        const mins = Math.max(1, Math.round(words / 180));
+        return `${mins} min read`;
+    }
+
+    /* --- Reading Scroll Progress Bar --- */
+    function initScrollProgress() {
+        const bar = document.createElement('div');
+        bar.className = 'scroll-progress';
+        bar.setAttribute('aria-hidden', 'true');
+        document.body.prepend(bar);
+
+        const update = () => {
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+            bar.style.width = `${pct.toFixed(1)}%`;
+        };
+
+        window.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update, { passive: true });
+        update();
+    }
+
+    /* --- Copy Email Buttons --- */
+    function initCopyEmail() {
+        document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+                const email = btn.getAttribute('data-copy-email') || 'ralph123kevin@gmail.com';
+                try {
+                    await navigator.clipboard.writeText(email);
+                    showToast('Email copied to clipboard!');
+                } catch (err) {
+                    showToast(`Email: ${email}`);
+                }
+            });
+        });
     }
 
     /* --- Smooth Scroll Reveal Animations --- */
@@ -249,10 +299,29 @@ Moving into Week 2, my focus shifts to comprehensive end-to-end testing of both 
         }
 
         if (menuBtn && mobileMenu) {
+            const closeMenu = () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+                menuBtn.setAttribute('aria-expanded', 'false');
+            };
+
             menuBtn.addEventListener('click', () => {
                 const isHidden = mobileMenu.classList.toggle('hidden');
                 mobileMenu.classList.toggle('flex', !isHidden);
                 menuBtn.setAttribute('aria-expanded', String(!isHidden));
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+                    closeMenu();
+                    menuBtn.focus();
+                }
+            });
+
+            window.addEventListener('resize', () => {
+                if (window.innerWidth >= 768 && !mobileMenu.classList.contains('hidden')) {
+                    closeMenu();
+                }
             });
         }
     }
@@ -281,10 +350,15 @@ Moving into Week 2, my focus shifts to comprehensive end-to-end testing of both 
         `;
         document.body.appendChild(backdrop);
 
+        let lastFocused = null;
         const close = () => {
             backdrop.classList.remove('open');
             backdrop.setAttribute('aria-hidden', 'true');
             document.body.style.overflow = '';
+            if (lastFocused && typeof lastFocused.focus === 'function') {
+                lastFocused.focus();
+                lastFocused = null;
+            }
         };
 
         document.getElementById('crud-modal-close').addEventListener('click', close);
@@ -293,14 +367,38 @@ Moving into Week 2, my focus shifts to comprehensive end-to-end testing of both 
             if (e.target === backdrop) close();
         });
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && backdrop.classList.contains('open')) close();
+            if (!backdrop.classList.contains('open')) return;
+            if (e.key === 'Escape') {
+                close();
+                return;
+            }
+            if (e.key === 'Tab') {
+                const focusables = backdrop.querySelectorAll(
+                    'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+                );
+                if (!focusables.length) return;
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            }
         });
 
         backdrop._closeModal = close;
         backdrop._openModal = () => {
+            lastFocused = document.activeElement;
             backdrop.classList.add('open');
             backdrop.setAttribute('aria-hidden', 'false');
             document.body.style.overflow = 'hidden';
+            setTimeout(() => {
+                const firstInput = backdrop.querySelector('#crud-modal-form input, #crud-modal-form textarea, #crud-modal-close');
+                firstInput?.focus();
+            }, 40);
         };
 
         return backdrop;
@@ -316,14 +414,19 @@ Moving into Week 2, my focus shifts to comprehensive end-to-end testing of both 
 
         let projects = loadStore(PROJECTS_KEY, DEFAULT_PROJECTS);
         let activeFilter = 'all';
+        let searchQuery = '';
 
         const filterBtns = document.querySelectorAll('.filter-btn');
         const addBtn = document.getElementById('add-project-btn');
+        const searchInput = document.getElementById('project-search');
+        const countBadge = document.getElementById('projects-count');
+        const resetBtn = document.getElementById('reset-projects-btn');
         const modal = ensureCrudModal();
 
         function updateFilterStyles() {
             filterBtns.forEach((btn) => {
                 const isActive = (btn.getAttribute('data-filter') || 'all') === activeFilter;
+                btn.setAttribute('aria-pressed', String(isActive));
                 btn.classList.toggle('bg-violet-600', isActive);
                 btn.classList.toggle('text-white', isActive);
                 btn.classList.toggle('border-violet-600', isActive);
@@ -336,9 +439,18 @@ Moving into Week 2, my focus shifts to comprehensive end-to-end testing of both 
         }
 
         function renderProjects() {
-            const visible = projects.filter(
-                (p) => activeFilter === 'all' || (p.categories || []).includes(activeFilter)
-            );
+            const q = searchQuery.trim().toLowerCase();
+            const visible = projects.filter((p) => {
+                const matchesCat = activeFilter === 'all' || (p.categories || []).includes(activeFilter);
+                if (!matchesCat) return false;
+                if (!q) return true;
+                const haystack = `${p.title} ${p.badge} ${p.description} ${(p.tags || []).join(' ')}`.toLowerCase();
+                return haystack.includes(q);
+            });
+
+            if (countBadge) {
+                countBadge.textContent = `${visible.length} ${visible.length === 1 ? 'build' : 'builds'}`;
+            }
 
             if (!visible.length) {
                 grid.innerHTML = `
@@ -516,6 +628,23 @@ Moving into Week 2, my focus shifts to comprehensive end-to-end testing of both 
 
         addBtn?.addEventListener('click', () => openProjectForm(null));
 
+        searchInput?.addEventListener('input', (e) => {
+            searchQuery = e.target.value || '';
+            renderProjects();
+        });
+
+        resetBtn?.addEventListener('click', () => {
+            if (!window.confirm('Restore default projects list? Any custom changes will be reset.')) return;
+            projects = DEFAULT_PROJECTS.map((item) => ({ ...item }));
+            saveStore(PROJECTS_KEY, projects);
+            activeFilter = 'all';
+            searchQuery = '';
+            if (searchInput) searchInput.value = '';
+            updateFilterStyles();
+            renderProjects();
+            showToast('Default projects restored.');
+        });
+
         updateFilterStyles();
         renderProjects();
     }
@@ -526,15 +655,23 @@ Moving into Week 2, my focus shifts to comprehensive end-to-end testing of both 
         if (!feed) return;
 
         let reports = loadStore(REPORTS_KEY, DEFAULT_REPORTS);
+        let searchQuery = '';
         const addBtn = document.getElementById('add-report-btn');
+        const searchInput = document.getElementById('report-search');
+        const resetBtn = document.getElementById('reset-reports-btn');
         const modal = ensureCrudModal();
 
         function renderReports() {
-            if (!reports.length) {
+            const q = searchQuery.trim().toLowerCase();
+            const visible = q
+                ? reports.filter((r) => `${r.title} ${r.date} ${(r.tags || []).join(' ')} ${r.body}`.toLowerCase().includes(q))
+                : reports;
+
+            if (!visible.length) {
                 feed.innerHTML = `
                     <div class="animate-card-in rounded-3xl border border-dashed border-violet-300 bg-white/80 px-8 py-14 text-center shadow-sm">
-                        <h3 class="text-xl font-extrabold text-[#1B1330]">No engineering reports yet</h3>
-                        <p class="mt-2 mb-6 text-sm text-[#5B5275]">Create your first weekly devlog to document architecture and milestones.</p>
+                        <h3 class="text-xl font-extrabold text-[#1B1330]">${q ? 'No matching reports' : 'No engineering reports yet'}</h3>
+                        <p class="mt-2 mb-6 text-sm text-[#5B5275]">${q ? 'Try clearing your search filter or publish a new devlog.' : 'Create your first weekly devlog to document architecture and milestones.'}</p>
                         <button type="button" id="empty-add-report" class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-violet-500 to-violet-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-violet-500/25 transition-all duration-300 hover:-translate-y-0.5 hover:from-violet-600 hover:to-violet-700">+ New Report</button>
                     </div>
                 `;
@@ -542,17 +679,21 @@ Moving into Week 2, my focus shifts to comprehensive end-to-end testing of both 
                 return;
             }
 
-            feed.innerHTML = reports
+            feed.innerHTML = visible
                 .map((r, idx) => {
                     const tagsHtml = (r.tags || [])
                         .map((t) => `<span class="rounded-full border border-violet-200/70 bg-violet-50 px-3 py-1 font-mono text-xs font-medium text-violet-700">${escapeHtml(t)}</span>`)
                         .join('');
+                    const readTime = estimateReadTime(r.body);
 
                     return `
                         <article class="animate-card-in rounded-3xl border border-violet-200/70 bg-white p-7 shadow-sm shadow-violet-900/5 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-violet-400 hover:shadow-xl hover:shadow-violet-500/10 sm:p-10" style="animation-delay: ${Math.min(idx * 80, 300)}ms" data-report-id="${escapeHtml(r.id)}">
                             <header>
                                 <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-                                    <span class="rounded-full border border-violet-200/80 bg-violet-50 px-3.5 py-1 font-mono text-xs font-semibold text-violet-600">// ${escapeHtml(r.date)}</span>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span class="rounded-full border border-violet-200/80 bg-violet-50 px-3.5 py-1 font-mono text-xs font-semibold text-violet-600">// ${escapeHtml(r.date)}</span>
+                                        <span class="font-mono text-xs font-medium text-[#6E648A]">${readTime}</span>
+                                    </div>
                                     <div class="flex flex-wrap gap-1.5">${tagsHtml}</div>
                                 </div>
                                 <h2 class="mb-6 text-2xl font-extrabold tracking-tight text-[#1B1330] sm:text-3xl">${escapeHtml(r.title)}</h2>
@@ -671,13 +812,31 @@ Moving into Week 2, my focus shifts to comprehensive end-to-end testing of both 
         }
 
         addBtn?.addEventListener('click', () => openReportForm(null));
+
+        searchInput?.addEventListener('input', (e) => {
+            searchQuery = e.target.value || '';
+            renderReports();
+        });
+
+        resetBtn?.addEventListener('click', () => {
+            if (!window.confirm('Restore default engineering reports? Any custom changes will be reset.')) return;
+            reports = DEFAULT_REPORTS.map((item) => ({ ...item }));
+            saveStore(REPORTS_KEY, reports);
+            searchQuery = '';
+            if (searchInput) searchInput.value = '';
+            renderReports();
+            showToast('Default reports restored.');
+        });
+
         renderReports();
     }
 
     /* --- Initialize Everything on DOM Ready --- */
     document.addEventListener('DOMContentLoaded', () => {
+        initScrollProgress();
         initScrollReveal();
         initNavbar();
+        initCopyEmail();
         initProjectsCrud();
         initReportsCrud();
     });
