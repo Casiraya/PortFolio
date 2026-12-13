@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Database, Smartphone, Sparkles } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
 
 export function AboutPage() {
   useEffect(() => {
@@ -26,7 +27,11 @@ export function AboutPage() {
       </section>
 
       <section className="mb-14 grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <article className="animate-card-in flex flex-col justify-center rounded-3xl border border-violet-200/70 bg-white/95 p-8 shadow-sm shadow-violet-900/5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-violet-400 hover:shadow-xl hover:shadow-violet-500/10 lg:col-span-8">
+        <SpotlightCard
+          as="article"
+          variant="featured"
+          className="animate-card-in flex flex-col justify-center p-8 hover:-translate-y-1 lg:col-span-8"
+        >
           <div className="mb-5 inline-flex w-max items-center gap-2.5 rounded-full border border-violet-200/80 bg-violet-50/70 px-3.5 py-1.5 text-xs font-semibold text-[#5B5275]">
             <span className="pulse-ring relative h-2 w-2 rounded-full bg-emerald-500" />
             <span>Available for Work</span>
@@ -45,11 +50,12 @@ export function AboutPage() {
             learning models, my focus is always on executing clean, efficient
             logic.
           </p>
-        </article>
+        </SpotlightCard>
 
-        <aside
+        <SpotlightCard
+          as="aside"
           style={{ animationDelay: "90ms" }}
-          className="animate-card-in flex flex-col items-center justify-center rounded-3xl border border-violet-200/70 bg-gradient-to-br from-white/95 to-violet-50/90 p-8 text-center shadow-sm shadow-violet-900/5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-violet-400 hover:shadow-xl hover:shadow-violet-500/10 lg:col-span-4"
+          className="animate-card-in flex flex-col items-center justify-center bg-gradient-to-br from-white/95 to-violet-50/85 p-8 text-center hover:-translate-y-1 lg:col-span-4"
         >
           <div className="mb-4 h-36 w-36 rounded-full bg-gradient-to-br from-violet-300 to-violet-600 p-1 shadow-lg shadow-violet-500/25">
             <img
@@ -64,11 +70,12 @@ export function AboutPage() {
           <p className="mt-1 text-sm font-semibold text-violet-600">
             Full-Stack &amp; Mobile Developer
           </p>
-        </aside>
+        </SpotlightCard>
 
-        <article
+        <SpotlightCard
+          as="article"
           style={{ animationDelay: "140ms" }}
-          className="animate-card-in rounded-3xl border border-violet-200/70 bg-white/95 p-8 shadow-sm shadow-violet-900/5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-violet-400 hover:shadow-xl hover:shadow-violet-500/10 lg:col-span-5"
+          className="animate-card-in p-8 hover:-translate-y-1 lg:col-span-5"
         >
           <Badge>// Academic Runtime</Badge>
           <div className="mt-5 border-l-2 border-violet-400 pl-5">
@@ -86,16 +93,22 @@ export function AboutPage() {
               environments.
             </p>
           </div>
-        </article>
+        </SpotlightCard>
 
-        <article
+        <SpotlightCard
+          as="article"
           style={{ animationDelay: "190ms" }}
-          className="animate-card-in rounded-3xl border border-violet-200/70 bg-white/95 p-8 shadow-sm shadow-violet-900/5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-violet-400 hover:shadow-xl hover:shadow-violet-500/10 lg:col-span-7"
+          className="animate-card-in p-8 hover:-translate-y-1 lg:col-span-7"
         >
           <Badge>// Current Directives</Badge>
           <ul className="mt-5 flex flex-col gap-3.5">
-            <li className="flex items-start gap-4 rounded-2xl border border-violet-200/60 bg-violet-50/70 p-4 transition-all duration-200 hover:border-violet-300 hover:bg-white">
-              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-violet-200 bg-white text-violet-700">
+            <SpotlightCard
+              as="li"
+              variant="subtle"
+              spotlightSize={240}
+              className="group flex items-start gap-4 rounded-2xl border-violet-200/60 bg-violet-50/70 p-4 shadow-none hover:bg-white/95"
+            >
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-violet-200 bg-white text-violet-700 transition-colors duration-200 group-hover:border-violet-500 group-hover:bg-violet-600 group-hover:text-white">
                 <Database className="h-4 w-4" aria-hidden="true" />
               </span>
               <div>
@@ -107,9 +120,14 @@ export function AboutPage() {
                   (MySQL/PHP).
                 </p>
               </div>
-            </li>
-            <li className="flex items-start gap-4 rounded-2xl border border-violet-200/60 bg-violet-50/70 p-4 transition-all duration-200 hover:border-violet-300 hover:bg-white">
-              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-violet-200 bg-white text-violet-700">
+            </SpotlightCard>
+            <SpotlightCard
+              as="li"
+              variant="subtle"
+              spotlightSize={240}
+              className="group flex items-start gap-4 rounded-2xl border-violet-200/60 bg-violet-50/70 p-4 shadow-none hover:bg-white/95"
+            >
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-violet-200 bg-white text-violet-700 transition-colors duration-200 group-hover:border-violet-500 group-hover:bg-violet-600 group-hover:text-white">
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
               </span>
               <div>
@@ -120,9 +138,14 @@ export function AboutPage() {
                   Evaluating predictive models using Python, Pandas, and Django.
                 </p>
               </div>
-            </li>
-            <li className="flex items-start gap-4 rounded-2xl border border-violet-200/60 bg-violet-50/70 p-4 transition-all duration-200 hover:border-violet-300 hover:bg-white">
-              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-violet-200 bg-white text-violet-700">
+            </SpotlightCard>
+            <SpotlightCard
+              as="li"
+              variant="subtle"
+              spotlightSize={240}
+              className="group flex items-start gap-4 rounded-2xl border-violet-200/60 bg-violet-50/70 p-4 shadow-none hover:bg-white/95"
+            >
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-violet-200 bg-white text-violet-700 transition-colors duration-200 group-hover:border-violet-500 group-hover:bg-violet-600 group-hover:text-white">
                 <Smartphone className="h-4 w-4" aria-hidden="true" />
               </span>
               <div>
@@ -134,9 +157,9 @@ export function AboutPage() {
                   and XML.
                 </p>
               </div>
-            </li>
+            </SpotlightCard>
           </ul>
-        </article>
+        </SpotlightCard>
       </section>
     </div>
   );

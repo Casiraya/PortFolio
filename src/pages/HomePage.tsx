@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { PREVIEW_GRADIENTS, safeUrl } from "@/data/portfolioData";
 
@@ -140,8 +141,11 @@ export function HomePage() {
               className="animate-card-in mx-auto w-full max-w-md lg:col-span-5"
               style={{ animationDelay: "110ms" }}
             >
-              <div className="relative overflow-hidden rounded-[2rem] border border-violet-200/80 bg-white/95 p-6 shadow-xl shadow-violet-900/10 backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-violet-500/15">
-                <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-br from-violet-100 via-purple-200/70 to-violet-50" />
+              <SpotlightCard
+                variant="featured"
+                className="rounded-[2rem] border-violet-200/85 bg-white/95 p-6 shadow-xl shadow-violet-900/10 duration-500 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-violet-500/15"
+              >
+                <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-28 bg-gradient-to-br from-violet-100/85 via-purple-200/65 to-violet-50/80" />
 
                 <div className="relative z-10 flex flex-col items-center pt-5 text-center">
                   <div className="mb-4 h-36 w-36 rounded-full bg-gradient-to-br from-violet-300 to-violet-600 p-1 shadow-lg shadow-violet-500/25">
@@ -208,7 +212,7 @@ export function HomePage() {
                     </a>
                   </div>
                 </div>
-              </div>
+              </SpotlightCard>
 
               <div className="animate-bob mx-auto mt-4 flex w-max items-center gap-3 rounded-2xl border border-violet-200/80 bg-white/95 px-4 py-2.5 shadow-md shadow-violet-900/5 backdrop-blur-sm">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-100 to-violet-200 font-mono text-xs font-extrabold text-violet-700">
@@ -231,7 +235,10 @@ export function HomePage() {
       {/* SKILLED LANGUAGES CARD CONTAINER */}
       <section className="py-8 sm:py-12" aria-label="Skilled languages and technologies">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="animate-card-in rounded-[2rem] border border-violet-200/80 bg-white/90 p-6 shadow-lg shadow-violet-900/5 backdrop-blur-md transition-all duration-300 hover:border-violet-300 hover:shadow-xl hover:shadow-violet-500/10 sm:p-8">
+          <SpotlightCard
+            spotlightSize={520}
+            className="animate-card-in rounded-[2rem] border-violet-200/80 bg-white/90 p-6 shadow-lg shadow-violet-900/5 sm:p-8"
+          >
             <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-violet-100 pb-5">
               <div>
                 <Badge>// Core Stack</Badge>
@@ -248,9 +255,11 @@ export function HomePage() {
               {CORE_STACK.map((tech) => {
                 const Icon = tech.icon;
                 return (
-                  <div
+                  <SpotlightCard
                     key={tech.name}
-                    className="group flex items-center gap-3.5 rounded-2xl border border-violet-200/70 bg-violet-50/70 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-violet-400 hover:bg-white hover:shadow-lg hover:shadow-violet-500/10"
+                    variant="subtle"
+                    spotlightSize={230}
+                    className="group flex items-center gap-3.5 rounded-2xl border-violet-200/70 bg-violet-50/70 p-4 shadow-none hover:-translate-y-1 hover:bg-white/95 hover:shadow-lg hover:shadow-violet-500/10"
                   >
                     <span
                       className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-100 to-violet-200 text-violet-700 transition-all duration-300 group-hover:scale-105 group-hover:from-violet-500 group-hover:to-violet-600 group-hover:text-white"
@@ -266,11 +275,11 @@ export function HomePage() {
                         {tech.sub}
                       </span>
                     </div>
-                  </div>
+                  </SpotlightCard>
                 );
               })}
             </div>
-          </div>
+          </SpotlightCard>
         </div>
       </section>
 
@@ -302,10 +311,11 @@ export function HomePage() {
               const grad = PREVIEW_GRADIENTS[(project.variant ?? idx) % PREVIEW_GRADIENTS.length];
               const url = safeUrl(project.url);
               return (
-                <article
+                <SpotlightCard
+                  as="article"
                   key={project.id}
                   style={{ animationDelay: `${idx * 75}ms` }}
-                  className="animate-card-in group flex flex-col overflow-hidden rounded-3xl border border-violet-200/70 bg-white/95 shadow-sm shadow-violet-900/5 backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-violet-400 hover:shadow-xl hover:shadow-violet-500/15"
+                  className="animate-card-in group flex flex-col hover:-translate-y-1.5"
                 >
                   <div
                     className={`flex h-44 flex-col justify-between bg-gradient-to-br ${grad} p-6`}
@@ -343,7 +353,7 @@ export function HomePage() {
                       ))}
                     </div>
                   </div>
-                </article>
+                </SpotlightCard>
               );
             })}
           </div>
@@ -374,8 +384,8 @@ export function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            <div className="rounded-3xl border border-violet-200/70 bg-white/90 p-7 shadow-sm shadow-violet-900/5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-violet-400 hover:shadow-xl hover:shadow-violet-500/10">
-              <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-100 to-violet-200 text-violet-700">
+            <SpotlightCard className="group p-7 hover:-translate-y-1.5">
+              <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-100 to-violet-200 text-violet-700 transition-all duration-300 group-hover:scale-105 group-hover:from-violet-500 group-hover:to-violet-600 group-hover:text-white group-hover:shadow-md group-hover:shadow-violet-500/25">
                 <Database className="h-5 w-5" aria-hidden="true" />
               </div>
               <h3 className="mb-2 text-lg font-extrabold tracking-tight text-[#1B1330]">
@@ -385,10 +395,10 @@ export function HomePage() {
                 Engineering secure PHP MVC backends, relational MySQL schemas,
                 optimized queries, and live SMTP/OTP authentication pipelines.
               </p>
-            </div>
+            </SpotlightCard>
 
-            <div className="rounded-3xl border border-violet-200/70 bg-white/90 p-7 shadow-sm shadow-violet-900/5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-violet-400 hover:shadow-xl hover:shadow-violet-500/10">
-              <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-100 to-violet-200 text-violet-700">
+            <SpotlightCard className="group p-7 hover:-translate-y-1.5">
+              <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-100 to-violet-200 text-violet-700 transition-all duration-300 group-hover:scale-105 group-hover:from-violet-500 group-hover:to-violet-600 group-hover:text-white group-hover:shadow-md group-hover:shadow-violet-500/25">
                 <Smartphone className="h-5 w-5" aria-hidden="true" />
               </div>
               <h3 className="mb-2 text-lg font-extrabold tracking-tight text-[#1B1330]">
@@ -399,10 +409,10 @@ export function HomePage() {
                 Studio with Kotlin, structured navigation, and crisp XML
                 layouts.
               </p>
-            </div>
+            </SpotlightCard>
 
-            <div className="rounded-3xl border border-violet-200/70 bg-white/90 p-7 shadow-sm shadow-violet-900/5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-violet-400 hover:shadow-xl hover:shadow-violet-500/10">
-              <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-100 to-violet-200 text-violet-700">
+            <SpotlightCard className="group p-7 hover:-translate-y-1.5">
+              <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-100 to-violet-200 text-violet-700 transition-all duration-300 group-hover:scale-105 group-hover:from-violet-500 group-hover:to-violet-600 group-hover:text-white group-hover:shadow-md group-hover:shadow-violet-500/25">
                 <Sparkles className="h-5 w-5" aria-hidden="true" />
               </div>
               <h3 className="mb-2 text-lg font-extrabold tracking-tight text-[#1B1330]">
@@ -413,14 +423,20 @@ export function HomePage() {
                 preprocessing, and predictive NLP models into production-ready
                 web apps.
               </p>
-            </div>
+            </SpotlightCard>
           </div>
         </div>
       </section>
 
       {/* CONTACT CTA SECTION */}
       <section id="contact" className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="relative overflow-hidden rounded-[2rem] border border-violet-200 bg-gradient-to-br from-violet-100/90 via-purple-200/70 to-fuchsia-100/90 px-6 py-14 text-center shadow-lg shadow-violet-900/5 backdrop-blur-md sm:px-12">
+        <SpotlightCard
+          variant="featured"
+          spotlightSize={560}
+          spotlightColor="rgba(255, 255, 255, 0.58)"
+          spotlightSecondaryColor="rgba(168, 85, 247, 0.14)"
+          className="rounded-[2rem] border-violet-200/90 bg-gradient-to-br from-violet-100/85 via-purple-200/65 to-fuchsia-100/85 px-6 py-14 text-center shadow-lg shadow-violet-900/5 sm:px-12"
+        >
           <Badge variant="glass" className="px-3.5 py-1 uppercase tracking-wider">
             // Initiate Contact
           </Badge>
@@ -470,7 +486,7 @@ export function HomePage() {
               LinkedIn
             </a>
           </div>
-        </div>
+        </SpotlightCard>
       </section>
     </>
   );

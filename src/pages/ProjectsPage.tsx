@@ -4,6 +4,7 @@ import { ArrowUpRight, Plus, RotateCcw, Search } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { usePortfolio } from "@/context/PortfolioContext";
 import {
   PREVIEW_GRADIENTS,
@@ -147,7 +148,11 @@ export function ProjectsPage() {
       </section>
 
       {/* Filter & Search Toolbar */}
-      <div className="animate-card-in mb-9 flex flex-col gap-4 rounded-3xl border border-violet-200/70 bg-white/85 p-4 shadow-sm shadow-violet-900/5 backdrop-blur-md lg:flex-row lg:items-center lg:justify-between">
+      <SpotlightCard
+        variant="subtle"
+        spotlightSize={440}
+        className="animate-card-in mb-9 flex flex-col gap-4 bg-white/85 p-4 lg:flex-row lg:items-center lg:justify-between"
+      >
         <div
           className="flex flex-wrap items-center gap-2"
           role="group"
@@ -208,7 +213,7 @@ export function ProjectsPage() {
             Add Project
           </Button>
         </div>
-      </div>
+      </SpotlightCard>
 
       {/* Projects Grid */}
       {visibleProjects.length === 0 ? (
@@ -238,10 +243,11 @@ export function ProjectsPage() {
             const cleanUrl = safeUrl(project.url);
 
             return (
-              <article
+              <SpotlightCard
+                as="article"
                 key={project.id}
                 style={{ animationDelay: `${Math.min(idx * 65, 320)}ms` }}
-                className="animate-card-in group flex flex-col overflow-hidden rounded-3xl border border-violet-200/70 bg-white/95 shadow-sm shadow-violet-900/5 backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-violet-400 hover:shadow-xl hover:shadow-violet-500/15"
+                className="animate-card-in group flex flex-col hover:-translate-y-1.5"
               >
                 <div
                   className={`relative flex h-44 flex-col justify-between overflow-hidden bg-gradient-to-br ${grad} p-6`}
@@ -313,7 +319,7 @@ export function ProjectsPage() {
                     </div>
                   </div>
                 </div>
-              </article>
+              </SpotlightCard>
             );
           })}
         </section>

@@ -4,6 +4,7 @@ import { Plus, RotateCcw, Search } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { estimateReadTime, type ReportItem } from "@/data/portfolioData";
 
@@ -202,7 +203,11 @@ export function ReportsPage() {
       </section>
 
       {/* Devlog Manager Toolbar */}
-      <div className="animate-card-in mx-auto mb-8 flex max-w-4xl flex-col gap-3 rounded-3xl border border-violet-200/70 bg-white/85 p-4 shadow-sm shadow-violet-900/5 backdrop-blur-md sm:flex-row sm:items-center sm:justify-between">
+      <SpotlightCard
+        variant="subtle"
+        spotlightSize={440}
+        className="animate-card-in mx-auto mb-8 flex max-w-4xl flex-col gap-3 bg-white/85 p-4 sm:flex-row sm:items-center sm:justify-between"
+      >
         <Badge variant="outline" className="w-max px-3.5 py-1.5">
           Devlog Manager
         </Badge>
@@ -238,7 +243,7 @@ export function ReportsPage() {
             New Report
           </Button>
         </div>
-      </div>
+      </SpotlightCard>
 
       {/* Reports Feed */}
       {visibleReports.length === 0 ? (
@@ -264,10 +269,12 @@ export function ReportsPage() {
           aria-live="polite"
         >
           {visibleReports.map((report, idx) => (
-            <article
+            <SpotlightCard
+              as="article"
               key={report.id}
+              spotlightSize={520}
               style={{ animationDelay: `${Math.min(idx * 80, 300)}ms` }}
-              className="animate-card-in rounded-3xl border border-violet-200/70 bg-white/95 p-7 shadow-sm shadow-violet-900/5 backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:border-violet-400 hover:shadow-xl hover:shadow-violet-500/10 sm:p-10"
+              className="animate-card-in p-7 hover:-translate-y-1 sm:p-10"
             >
               <header>
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -317,7 +324,7 @@ export function ReportsPage() {
                   </Button>
                 </div>
               </footer>
-            </article>
+            </SpotlightCard>
           ))}
         </section>
       )}

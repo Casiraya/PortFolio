@@ -24,11 +24,11 @@ export const PROJECTS_STORAGE_KEY = "kevin_portfolio_projects_v1";
 export const REPORTS_STORAGE_KEY = "kevin_portfolio_reports_v1";
 
 export const PREVIEW_GRADIENTS = [
-  "from-violet-100 via-purple-200/80 to-violet-300/70",
-  "from-purple-100 via-fuchsia-100 to-purple-300/70",
-  "from-indigo-100 via-violet-100 to-purple-200",
-  "from-violet-50 via-violet-200/80 to-purple-300/60",
-  "from-fuchsia-50 via-purple-200/70 to-violet-300/70",
+  "from-violet-100/85 via-purple-200/75 to-violet-300/65",
+  "from-purple-100/85 via-fuchsia-100/80 to-purple-300/65",
+  "from-indigo-100/85 via-violet-100/80 to-purple-200/75",
+  "from-violet-50/85 via-violet-200/75 to-purple-300/55",
+  "from-fuchsia-50/85 via-purple-200/65 to-violet-300/65",
 ];
 
 export const DEFAULT_PROJECTS: ProjectItem[] = [
