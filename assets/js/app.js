@@ -251,6 +251,7 @@ Moving into Week 2, my focus shifts to comprehensive end-to-end testing of both 
         if (menuBtn && mobileMenu) {
             menuBtn.addEventListener('click', () => {
                 const isHidden = mobileMenu.classList.toggle('hidden');
+                mobileMenu.classList.toggle('flex', !isHidden);
                 menuBtn.setAttribute('aria-expanded', String(!isHidden));
             });
         }
