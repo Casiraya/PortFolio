@@ -1,0 +1,322 @@
+/* --- CSS VARIABLES --- */
+:root {
+    --bg-main: #09090b; /* Very dark zinc */
+    --bg-card: #18181b; /* Slightly lighter zinc for cards */
+    --text-primary: #f4f4f5;
+    --text-secondary: #a1a1aa;
+    --accent-color: #38bdf8; /* Sharp tech blue */
+    --border-color: #27272a;
+    
+    --font-heading: 'Oswald', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-code: 'Fira Code', monospace;
+}
+
+/* --- GLOBAL RESET --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    padding: 2rem 5%;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+/* --- NAVIGATION --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 2rem;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid var(--border-color);
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.logo span {
+    color: var(--accent-color);
+}
+
+.nav-links {
+    display: flex;
+    gap: 2.5rem;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.nav-links a:not(.btn-nav):hover {
+    color: var(--accent-color);
+}
+
+.btn-nav {
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    background-color: var(--bg-card);
+}
+
+.btn-nav:hover {
+    background-color: var(--text-primary);
+    color: var(--bg-main);
+}
+
+/* --- BENTO DASHBOARD GRID --- */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: minmax(180px, auto);
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.grid-item {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 2rem;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.grid-item:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+.box-title {
+    font-family: var(--font-code);
+    font-size: 0.85rem;
+    color: var(--accent-color);
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+}
+
+/* --- SPECIFIC GRID CARDS --- */
+
+/* 1. Hero Intro (Spans full width top) */
+.intro-box {
+    grid-column: span 4;
+    grid-row: span 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: radial-gradient(circle at top, #1f1f22, #18181b);
+}
+
+.status-badge {
+    font-family: var(--font-code);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 1.5rem;
+    background: rgba(255,255,255,0.05);
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #10b981; /* Success green */
+    border-radius: 50%;
+    box-shadow: 0 0 10px #10b981;
+}
+
+.hero-title {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 6vw, 5rem);
+    line-height: 1;
+    letter-spacing: -1px;
+}
+
+.hero-role {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    color: var(--text-secondary);
+    margin-top: 0.5rem;
+}
+
+.hero-slogan {
+    font-family: var(--font-code);
+    color: var(--accent-color);
+    margin-top: 1.5rem;
+    font-size: 1.1rem;
+}
+
+/* 2. Stack Box */
+.stack-box {
+    grid-column: span 1;
+    grid-row: span 2;
+}
+
+.stack-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    font-family: var(--font-body);
+    font-weight: 600;
+}
+
+.bracket {
+    color: var(--border-color);
+    font-weight: normal;
+    margin: 0 5px;
+}
+
+/* 3. Action / CTA Box */
+.action-box {
+    grid-column: span 2;
+    grid-row: span 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.action-text {
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+.cta-group {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-primary, .btn-secondary {
+    padding: 0.8rem 1.5rem;
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    border-radius: 6px;
+    letter-spacing: 1px;
+}
+
+.btn-primary {
+    background-color: var(--text-primary);
+    color: var(--bg-main);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-color);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+    border-color: var(--text-primary);
+}
+
+/* 4. Active Builds Box */
+.projects-box {
+    grid-column: span 1;
+    grid-row: span 2;
+}
+
+.build-item {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.build-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.build-item h4 {
+    font-size: 1rem;
+    color: var(--text-primary);
+}
+
+.build-item p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-family: var(--font-code);
+    margin-top: 4px;
+}
+
+/* 5. Social Box */
+.social-box {
+    grid-column: span 2;
+    grid-row: span 1;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.social-link {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+}
+
+.social-link:hover {
+    color: var(--accent-color);
+}
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 1024px) {
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .intro-box { grid-column: span 2; }
+    .stack-box { grid-column: span 1; }
+    .projects-box { grid-column: span 1; }
+    .action-box { grid-column: span 2; }
+    .social-box { grid-column: span 2; }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .grid-item { grid-column: span 1 !important; }
+    
+    .cta-group {
+        flex-direction: column;
+    }
+}

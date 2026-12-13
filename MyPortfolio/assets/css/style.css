@@ -1,0 +1,221 @@
+/* ==========================================================================
+   KEVIN.DEV — Custom Animations & Light Purple Polish (Tailwind Companion)
+   ========================================================================== */
+
+:root {
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom Soft Purple Scrollbar */
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: #FAF8FF;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #DDD6FE;
+    border-radius: 9999px;
+    border: 2px solid #FAF8FF;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #A78BFA;
+}
+
+/* Ambient Floating Background Orbs */
+.ambient-orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(95px);
+    opacity: 0.55;
+    animation: floatOrb 20s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+.ambient-orb--1 {
+    width: 540px;
+    height: 540px;
+    background: radial-gradient(circle, #DDD6FE 0%, rgba(221, 214, 254, 0) 70%);
+    top: -150px;
+    right: -90px;
+}
+
+.ambient-orb--2 {
+    width: 480px;
+    height: 480px;
+    background: radial-gradient(circle, #EDE9FE 0%, rgba(237, 233, 254, 0) 70%);
+    bottom: 2%;
+    left: -130px;
+    animation-delay: -7s;
+}
+
+.ambient-orb--3 {
+    width: 360px;
+    height: 360px;
+    background: radial-gradient(circle, #E9D5FF 0%, rgba(233, 213, 255, 0) 70%);
+    top: 40%;
+    right: 10%;
+    animation-delay: -12s;
+    opacity: 0.42;
+}
+
+@keyframes floatOrb {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(28px, -30px) scale(1.07); }
+    100% { transform: translate(-20px, 22px) scale(0.95); }
+}
+
+@keyframes gentleBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+.animate-bob {
+    animation: gentleBob 5s ease-in-out infinite;
+}
+
+@keyframes pulseRing {
+    0% { transform: scale(0.75); opacity: 0.85; }
+    100% { transform: scale(2); opacity: 0; }
+}
+
+.pulse-ring::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 9999px;
+    background: rgba(16, 185, 129, 0.35);
+    animation: pulseRing 2.1s ease-out infinite;
+}
+
+/* Smooth Scroll Reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px) scale(0.99);
+    transition: opacity 0.72s var(--ease-out-expo), transform 0.72s var(--ease-out-expo);
+    will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Card Entrance & Exit Animations for CRUD */
+@keyframes cardPopIn {
+    0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.animate-card-in {
+    animation: cardPopIn 0.5s var(--ease-out-expo) both;
+}
+
+.card-deleting {
+    opacity: 0 !important;
+    transform: scale(0.94) translateY(8px) !important;
+    transition: opacity 0.25s ease, transform 0.25s ease !important;
+}
+
+/* Modal Smooth Backdrop & Spring Panel */
+.crud-modal-backdrop {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.crud-modal-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.crud-modal-panel {
+    transform: translateY(20px) scale(0.96);
+    transition: transform 0.38s var(--ease-out-expo);
+}
+
+.crud-modal-backdrop.open .crud-modal-panel {
+    transform: translateY(0) scale(1);
+}
+
+/* Toast Smooth Slide-Up */
+.portfolio-toast {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+    transition: opacity 0.28s ease, transform 0.36s var(--ease-out-expo);
+    pointer-events: none;
+}
+
+.portfolio-toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* Navbar Scrolled Glass Elevation */
+.navbar-shell.scrolled {
+    background-color: rgba(255, 255, 255, 0.92);
+    border-color: rgba(139, 92, 246, 0.26);
+    box-shadow: 0 14px 36px rgba(109, 40, 217, 0.1);
+}
+
+/* Editorial Report Body Styling */
+.report-prose h3 {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6D28D9;
+    margin-top: 1.6rem;
+    margin-bottom: 0.65rem;
+}
+
+.report-prose p {
+    color: #5B5275;
+    font-size: 0.98rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+
+.report-prose code {
+    background-color: #EDE9FE;
+    color: #6D28D9;
+    font-family: 'Fira Code', monospace;
+    padding: 0.14rem 0.42rem;
+    border-radius: 0.375rem;
+    font-size: 0.86em;
+    font-weight: 500;
+}
+
+.report-prose strong {
+    color: #1B1330;
+    font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
