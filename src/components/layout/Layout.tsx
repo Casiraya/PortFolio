@@ -3,7 +3,6 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { Download, Menu, X } from "lucide-react";
 
 import { HoneyEmberBackground } from "@/components/ui/honey-ember-background";
-import { PageTransition } from "@/components/ui/page-transition";
 
 const NAV_ITEMS = [
   { to: "/", label: "Home", end: true },
@@ -163,8 +162,8 @@ export function Layout({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      <main id="main-content" className="flex-1">
-        <PageTransition>{children}</PageTransition>
+      <main id="main-content" className="relative flex-1 overflow-x-clip">
+        {children}
       </main>
 
       <footer className="mx-auto w-full max-w-6xl px-4 sm:px-6">

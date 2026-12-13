@@ -1,103 +1,124 @@
-import { useEffect, useState, type ReactNode } from "react";
-import { useLocation } from "react-router-dom";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useLocation, type Location } from "react-router-dom";
 
-const ROUTE_META: Record<string, { code: string; label: string; accent: string }> = {
-  "/": {
-    code: "// 01",
-    label: "Welcome",
-    accent: "Kevin.Dev",
-  },
-  "/projects": {
-    code: "// 02",
-    label: "Deployed",
-    accent: "Projects",
-  },
-  "/about": {
-    code: "// 03",
-    label: "About",
-    accent: "Architecture",
-  },
-  "/blog": {
-    code: "// 04",
-    label: "Weekly",
-    accent: "Reports",
-  },
+const ROUTE_ORDER: Record<string, number> = {
+  "/": 0,
+  "/projects": 1,
+  "/about": 2,
+  "/blog": 3,
 };
 
+function getRouteIndex(pathname: string): number {
+  return pathname in ROUTE_ORDER ? ROUTE_ORDER[pathname] : 4;
+}
+
+type SlideDirection = "forward" | "backward" | "initial";
+
 export interface PageTransitionProps {
-  children: ReactNode;
+  renderRoute: (location: Location) => ReactNode;
 }
 
 /**
- * PageTransition — Renders a fast, glassmorphic lavender intro curtain
- * and smooth content entrance whenever a portfolio page opens or changes.
- * Automatically disabled when the user prefers reduced motion.
+ * PageTransition — Directional Push / Slide Navigation.
+ * Moving right along the navbar pushes the incoming page in from the right
+ * while sliding the outgoing page out to the left; moving left reverses the
+ * direction. Automatically respects prefers-reduced-motion.
  */
-export function PageTransition({ children }: PageTransitionProps) {
-  const { pathname } = useLocation();
-  const [transitionKey, setTransitionKey] = useState(0);
-  const [showCurtain, setShowCurtain] = useState(false);
-
-  const meta = ROUTE_META[pathname] ?? {
-    code: "// 404",
-    label: "Route",
-    accent: "Not Found",
-  };
+export function PageTransition({ renderRoute }: PageTransitionProps) {
+  const location = useLocation();
+  const [activeLocation, setActiveLocation] = useState<Location>(location);
+  const [exitingLocation, setExitingLocation] = useState<Location | null>(null);
+  const [direction, setDirection] = useState<SlideDirection>("initial");
+  const [transitionId, setTransitionId] = useState(0);
+  const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
+    // Only animate when the actual page pathname changes (ignore #hash jumps)
+    if (location.pathname === activeLocation.pathname) {
+      setActiveLocation(location);
+      return;
+    }
+
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (prefersReduced) {
-      setShowCurtain(false);
+      setExitingLocation(null);
+      setActiveLocation(location);
+      setDirection("initial");
       return;
     }
 
-    setTransitionKey((k) => k + 1);
-    setShowCurtain(true);
+    const prevIndex = getRouteIndex(activeLocation.pathname);
+    const nextIndex = getRouteIndex(location.pathname);
+    const nextDir: SlideDirection = nextIndex >= prevIndex ? "forward" : "backward";
 
-    const timer = window.setTimeout(() => {
-      setShowCurtain(false);
-    }, 700);
+    setExitingLocation(activeLocation);
+    setActiveLocation(location);
+    setDirection(nextDir);
+    setTransitionId((id) => id + 1);
 
-    return () => window.clearTimeout(timer);
-  }, [pathname]);
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+    }
+
+    timerRef.current = window.setTimeout(() => {
+      setExitingLocation(null);
+      timerRef.current = null;
+    }, 480);
+  }, [location, activeLocation]);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
+
+  const enterClass =
+    direction === "forward"
+      ? "push-enter-forward"
+      : direction === "backward"
+        ? "push-enter-backward"
+        : "push-enter-initial";
+
+  const exitClass =
+    direction === "forward" ? "push-exit-forward" : "push-exit-backward";
 
   return (
-    <>
-      {showCurtain && (
+    <div className="relative w-full overflow-x-clip">
+      {/* Subtle Directional Top Edge Beam During Push Transition */}
+      {exitingLocation && (
         <div
-          key={`curtain-${transitionKey}`}
+          key={`beam-${transitionId}`}
           aria-hidden="true"
-          className="page-curtain pointer-events-none fixed inset-0 z-[1400] flex flex-col items-center justify-center bg-[#FAF8FF]/94 backdrop-blur-xl"
+          className="push-edge-beam pointer-events-none fixed inset-x-0 top-0 z-[1400] h-[3px] bg-gradient-to-r from-violet-500 via-purple-500 to-fuchsia-500"
+          style={{
+            transformOrigin: direction === "forward" ? "left center" : "right center",
+          }}
+        />
+      )}
+
+      {/* Outgoing Page Layer (slides out simultaneously) */}
+      {exitingLocation && (
+        <div
+          key={`exit-${exitingLocation.pathname}-${transitionId}`}
+          aria-hidden="true"
+          className={`${exitClass} pointer-events-none absolute inset-x-0 top-0 z-0`}
         >
-          {/* Soft Ambient Glow Behind Intro Title */}
-          <div className="pointer-events-none absolute h-72 w-72 rounded-full bg-gradient-to-br from-violet-300/50 via-purple-200/45 to-fuchsia-200/45 blur-3xl" />
-
-          <div className="page-curtain-label relative flex flex-col items-center text-center">
-            <span className="rounded-full border border-violet-200/80 bg-white/90 px-3.5 py-1 font-mono text-xs font-semibold uppercase tracking-widest text-violet-700 shadow-sm shadow-violet-900/5">
-              {meta.code} &bull; KEVIN.DEV
-            </span>
-            <div className="mt-3 text-3xl font-extrabold tracking-tight text-[#1B1330] sm:text-5xl">
-              {meta.label}{" "}
-              <span className="font-serif font-normal italic text-violet-600">
-                {meta.accent}
-              </span>
-            </div>
-            <div className="mt-5 h-[2.5px] w-36 overflow-hidden rounded-full bg-violet-200/70">
-              <div className="page-curtain-beam h-full w-full bg-gradient-to-r from-violet-500 via-purple-500 to-fuchsia-500" />
-            </div>
-          </div>
-
-          {/* Crisp bottom edge highlight as curtain lifts */}
-          <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-violet-400/50 to-transparent" />
+          {renderRoute(exitingLocation)}
         </div>
       )}
 
-      <div key={`page-${pathname}`} className="page-enter">
-        {children}
+      {/* Incoming Active Page Layer (pushes in smoothly) */}
+      <div
+        key={`enter-${activeLocation.pathname}-${transitionId}`}
+        className={`${enterClass} relative z-10 w-full`}
+      >
+        {renderRoute(activeLocation)}
       </div>
-    </>
+    </div>
   );
 }
