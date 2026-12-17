@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
-import { Download, Lock, Menu, ShieldCheck, X } from "lucide-react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { Download, Menu, ShieldCheck, X } from "lucide-react";
 
 import { HoneyEmberBackground } from "@/components/ui/honey-ember-background";
 import { useAuth } from "@/context/AuthContext";
@@ -18,6 +18,30 @@ export function Layout({ children }: { children: ReactNode }) {
   const [scrollPct, setScrollPct] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+
+  // Hidden Admin shortcut: Ctrl + Shift + V (Cmd + Shift + V on macOS)
+  useEffect(() => {
+    const handleAdminShortcut = (e: KeyboardEvent) => {
+      if (!(e.ctrlKey || e.metaKey) || !e.shiftKey) return;
+      if (e.key.toLowerCase() !== "v") return;
+
+      const target = e.target as HTMLElement | null;
+      const isEditable =
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable);
+      if (isEditable) return;
+
+      e.preventDefault();
+      navigate(isAdmin ? "/admin" : "/admin/login");
+    };
+
+    window.addEventListener("keydown", handleAdminShortcut);
+    return () => window.removeEventListener("keydown", handleAdminShortcut);
+  }, [isAdmin, navigate]);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -211,18 +235,6 @@ export function Layout({ children }: { children: ReactNode }) {
             >
               Resume
             </a>
-            <Link
-              to={isAdmin ? "/admin" : "/admin/login"}
-              aria-label={isAdmin ? "Open Admin Console" : "Admin Sign In"}
-              className="inline-flex items-center gap-1 text-[#6E648A] transition-colors hover:text-violet-600"
-            >
-              {isAdmin ? (
-                <ShieldCheck className="h-3.5 w-3.5 text-violet-600" aria-hidden="true" />
-              ) : (
-                <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-              )}
-              <span>{isAdmin ? "Admin" : "Owner"}</span>
-            </Link>
           </div>
         </div>
       </footer>
