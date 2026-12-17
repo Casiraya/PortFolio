@@ -6,6 +6,8 @@ const ROUTE_ORDER: Record<string, number> = {
   "/projects": 1,
   "/about": 2,
   "/blog": 3,
+  "/admin/login": 4,
+  "/admin": 5,
 };
 
 function getRouteIndex(pathname: string): number {

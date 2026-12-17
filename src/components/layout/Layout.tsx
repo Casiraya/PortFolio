@@ -1,8 +1,9 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { Download, Menu, X } from "lucide-react";
+import { Download, Lock, Menu, ShieldCheck, X } from "lucide-react";
 
 import { HoneyEmberBackground } from "@/components/ui/honey-ember-background";
+import { useAuth } from "@/context/AuthContext";
 
 const NAV_ITEMS = [
   { to: "/", label: "Home", end: true },
@@ -12,6 +13,7 @@ const NAV_ITEMS = [
 ];
 
 export function Layout({ children }: { children: ReactNode }) {
+  const { isAdmin } = useAuth();
   const [scrolled, setScrolled] = useState(false);
   const [scrollPct, setScrollPct] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -106,6 +108,15 @@ export function Layout({ children }: { children: ReactNode }) {
             </nav>
 
             <div className="flex items-center gap-2">
+              {isAdmin && (
+                <Link
+                  to="/admin"
+                  className="hidden items-center gap-1.5 rounded-full border border-violet-300 bg-violet-100/90 px-3.5 py-2 text-xs font-bold text-violet-700 transition-all duration-200 hover:-translate-y-0.5 hover:bg-violet-600 hover:text-white sm:inline-flex"
+                >
+                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                  Admin
+                </Link>
+              )}
               <a
                 href="/assets/docs/resume.pdf"
                 download="Kevin_Casiraya_Resume.pdf"
@@ -150,13 +161,24 @@ export function Layout({ children }: { children: ReactNode }) {
                   </NavLink>
                 ))}
               </div>
-              <a
-                href="/assets/docs/resume.pdf"
-                download="Kevin_Casiraya_Resume.pdf"
-                className="mx-auto mt-1 inline-flex items-center gap-1.5 rounded-full bg-[#1B1330] px-4 py-2 text-xs font-bold text-white"
-              >
-                Download Resume
-              </a>
+              <div className="mx-auto mt-1 flex flex-wrap items-center justify-center gap-2">
+                {isAdmin && (
+                  <Link
+                    to="/admin"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-violet-100 px-4 py-2 text-xs font-bold text-violet-700"
+                  >
+                    <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                    Admin Console
+                  </Link>
+                )}
+                <a
+                  href="/assets/docs/resume.pdf"
+                  download="Kevin_Casiraya_Resume.pdf"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#1B1330] px-4 py-2 text-xs font-bold text-white"
+                >
+                  Download Resume
+                </a>
+              </div>
             </div>
           )}
         </div>
@@ -189,6 +211,18 @@ export function Layout({ children }: { children: ReactNode }) {
             >
               Resume
             </a>
+            <Link
+              to={isAdmin ? "/admin" : "/admin/login"}
+              aria-label={isAdmin ? "Open Admin Console" : "Admin Sign In"}
+              className="inline-flex items-center gap-1 text-[#6E648A] transition-colors hover:text-violet-600"
+            >
+              {isAdmin ? (
+                <ShieldCheck className="h-3.5 w-3.5 text-violet-600" aria-hidden="true" />
+              ) : (
+                <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+              <span>{isAdmin ? "Admin" : "Owner"}</span>
+            </Link>
           </div>
         </div>
       </footer>

@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
+import { useAuth } from "@/context/AuthContext";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { estimateReadTime, type ReportItem } from "@/data/portfolioData";
 
@@ -90,6 +91,7 @@ function ReportBody({ raw }: { raw: string }) {
 }
 
 export function ReportsPage() {
+  const { isAdmin } = useAuth();
   const { reports, addOrUpdateReport, deleteReport, resetReports } =
     usePortfolio();
 
@@ -209,7 +211,7 @@ export function ReportsPage() {
         className="animate-card-in mx-auto mb-8 flex max-w-4xl flex-col gap-3 bg-white/85 p-4 sm:flex-row sm:items-center sm:justify-between"
       >
         <Badge variant="outline" className="w-max px-3.5 py-1.5">
-          Devlog Manager
+          {isAdmin ? "Devlog Manager" : "Engineering Logs"}
         </Badge>
 
         <div className="flex flex-wrap items-center gap-2.5">
@@ -228,20 +230,24 @@ export function ReportsPage() {
             />
           </div>
 
-          <button
-            type="button"
-            onClick={handleReset}
-            title="Restore default reports"
-            className="inline-flex items-center gap-1.5 rounded-full border border-violet-200/80 bg-white px-3.5 py-2 text-xs font-semibold text-[#5B5275] transition-all hover:border-violet-400 hover:bg-violet-50 hover:text-violet-700 sm:text-sm"
-          >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-            Reset
-          </button>
+          {isAdmin && (
+            <>
+              <button
+                type="button"
+                onClick={handleReset}
+                title="Restore default reports"
+                className="inline-flex items-center gap-1.5 rounded-full border border-violet-200/80 bg-white px-3.5 py-2 text-xs font-semibold text-[#5B5275] transition-all hover:border-violet-400 hover:bg-violet-50 hover:text-violet-700 sm:text-sm"
+              >
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                Reset
+              </button>
 
-          <Button onClick={openCreateModal} className="px-5 py-2 text-xs sm:text-sm">
-            <Plus className="h-4 w-4" aria-hidden="true" />
-            New Report
-          </Button>
+              <Button onClick={openCreateModal} className="px-5 py-2 text-xs sm:text-sm">
+                <Plus className="h-4 w-4" aria-hidden="true" />
+                New Report
+              </Button>
+            </>
+          )}
         </div>
       </SpotlightCard>
 
@@ -255,13 +261,17 @@ export function ReportsPage() {
           </h2>
           <p className="mt-2 mb-6 text-sm text-[#5B5275]">
             {searchQuery.trim()
-              ? "Try clearing your search filter or publish a new devlog."
-              : "Create your first weekly devlog to document architecture and milestones."}
+              ? "Try clearing your search filter."
+              : isAdmin
+                ? "Create your first weekly devlog to document architecture and milestones."
+                : "Check back soon for new weekly engineering updates."}
           </p>
-          <Button onClick={openCreateModal}>
-            <Plus className="h-4 w-4" aria-hidden="true" />
-            New Report
-          </Button>
+          {isAdmin && (
+            <Button onClick={openCreateModal}>
+              <Plus className="h-4 w-4" aria-hidden="true" />
+              New Report
+            </Button>
+          )}
         </div>
       ) : (
         <section
@@ -305,31 +315,34 @@ export function ReportsPage() {
                 <span className="font-mono text-xs text-[#6E648A]">
                   Weekly Engineering Log
                 </span>
-                <div className="flex items-center gap-2">
-                  <Button
-                    type="button"
-                    variant="secondary"
-                    size="sm"
-                    onClick={() => openEditModal(report)}
-                  >
-                    Edit Report
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="destructive"
-                    size="sm"
-                    onClick={() => handleDelete(report)}
-                  >
-                    Delete
-                  </Button>
-                </div>
+                {isAdmin && (
+                  <div className="flex items-center gap-2">
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => openEditModal(report)}
+                    >
+                      Edit Report
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="destructive"
+                      size="sm"
+                      onClick={() => handleDelete(report)}
+                    >
+                      Delete
+                    </Button>
+                  </div>
+                )}
               </footer>
             </SpotlightCard>
           ))}
         </section>
       )}
 
-      {/* Add / Edit Report Modal */}
+      {/* Add / Edit Report Modal (Admin only) */}
+      {isAdmin && (
       <Modal
         open={modalOpen}
         onClose={() => setModalOpen(false)}
@@ -441,6 +454,7 @@ export function ReportsPage() {
           </div>
         </form>
       </Modal>
+      )}
     </div>
   );
 }

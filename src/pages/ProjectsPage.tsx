@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
+import { useAuth } from "@/context/AuthContext";
 import { usePortfolio } from "@/context/PortfolioContext";
 import {
   PREVIEW_GRADIENTS,
@@ -24,6 +25,7 @@ const INPUT_CLS =
   "w-full rounded-xl border border-violet-200/80 bg-[#FAF8FF] px-3.5 py-2.5 text-sm text-[#1B1330] placeholder-[#6E648A] transition-all duration-200 focus:border-violet-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-violet-400/20";
 
 export function ProjectsPage() {
+  const { isAdmin } = useAuth();
   const { projects, addOrUpdateProject, deleteProject, resetProjects } =
     usePortfolio();
 
@@ -198,20 +200,24 @@ export function ProjectsPage() {
             />
           </div>
 
-          <button
-            type="button"
-            onClick={handleReset}
-            title="Restore default projects"
-            className="inline-flex items-center gap-1.5 rounded-full border border-violet-200/80 bg-white px-3.5 py-2 text-xs font-semibold text-[#5B5275] transition-all hover:border-violet-400 hover:bg-violet-50 hover:text-violet-700 sm:text-sm"
-          >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-            Reset
-          </button>
+          {isAdmin && (
+            <>
+              <button
+                type="button"
+                onClick={handleReset}
+                title="Restore default projects"
+                className="inline-flex items-center gap-1.5 rounded-full border border-violet-200/80 bg-white px-3.5 py-2 text-xs font-semibold text-[#5B5275] transition-all hover:border-violet-400 hover:bg-violet-50 hover:text-violet-700 sm:text-sm"
+              >
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                Reset
+              </button>
 
-          <Button onClick={openCreateModal} className="px-5 py-2 text-xs sm:text-sm">
-            <Plus className="h-4 w-4" aria-hidden="true" />
-            Add Project
-          </Button>
+              <Button onClick={openCreateModal} className="px-5 py-2 text-xs sm:text-sm">
+                <Plus className="h-4 w-4" aria-hidden="true" />
+                Add Project
+              </Button>
+            </>
+          )}
         </div>
       </SpotlightCard>
 
@@ -222,13 +228,16 @@ export function ProjectsPage() {
             No projects in this view
           </h2>
           <p className="mt-2 mb-6 text-sm text-[#5B5275]">
-            Add a new project, clear your search, or switch categories to browse
-            your builds.
+            {isAdmin
+              ? "Add a new project, clear your search, or switch categories to browse your builds."
+              : "Try clearing your search or switching categories to browse deployed builds."}
           </p>
-          <Button onClick={openCreateModal}>
-            <Plus className="h-4 w-4" aria-hidden="true" />
-            Add Project
-          </Button>
+          {isAdmin && (
+            <Button onClick={openCreateModal}>
+              <Plus className="h-4 w-4" aria-hidden="true" />
+              Add Project
+            </Button>
+          )}
         </div>
       ) : (
         <section
@@ -299,24 +308,26 @@ export function ProjectsPage() {
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
 
-                    <div className="flex items-center gap-1.5">
-                      <Button
-                        type="button"
-                        variant="secondary"
-                        size="sm"
-                        onClick={() => openEditModal(project)}
-                      >
-                        Edit
-                      </Button>
-                      <Button
-                        type="button"
-                        variant="destructive"
-                        size="sm"
-                        onClick={() => handleDelete(project)}
-                      >
-                        Delete
-                      </Button>
-                    </div>
+                    {isAdmin && (
+                      <div className="flex items-center gap-1.5">
+                        <Button
+                          type="button"
+                          variant="secondary"
+                          size="sm"
+                          onClick={() => openEditModal(project)}
+                        >
+                          Edit
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="destructive"
+                          size="sm"
+                          onClick={() => handleDelete(project)}
+                        >
+                          Delete
+                        </Button>
+                      </div>
+                    )}
                   </div>
                 </div>
               </SpotlightCard>
@@ -325,7 +336,8 @@ export function ProjectsPage() {
         </section>
       )}
 
-      {/* Add / Edit Project Modal */}
+      {/* Add / Edit Project Modal (Admin only) */}
+      {isAdmin && (
       <Modal
         open={modalOpen}
         onClose={() => setModalOpen(false)}
@@ -477,6 +489,7 @@ export function ProjectsPage() {
           </div>
         </form>
       </Modal>
+      )}
     </div>
   );
 }
