@@ -20,7 +20,7 @@ export interface ReportItem {
   body: string;
 }
 
-export const PROJECTS_STORAGE_KEY = "kevin_portfolio_projects_v1";
+export const PROJECTS_STORAGE_KEY = "kevin_portfolio_projects_v2";
 export const REPORTS_STORAGE_KEY = "kevin_portfolio_reports_v1";
 
 export const PREVIEW_GRADIENTS = [
@@ -79,6 +79,18 @@ export const DEFAULT_PROJECTS: ProjectItem[] = [
       "A centralized dashboard designed to track internship applications, interview stages, and response deadlines with organized status visualizations.",
     tags: ["JavaScript", "Node.js", "NoSQL"],
     url: "https://github.com/Casiraya/InternshipTracker",
+  },
+  {
+    id: "proj-student-info-system",
+    title: "Student Information System",
+    mockup: "SIS.",
+    badge: "Full-Stack Web",
+    categories: ["web"],
+    variant: 0,
+    description:
+      "A comprehensive student information management system for organizing student records, enrollment workflows, and academic data with structured database controls.",
+    tags: ["PHP", "MySQL", "HTML/CSS", "JavaScript"],
+    url: "https://github.com/Casiraya/Student-Information-System",
   },
   {
     id: "proj-pokidex",
