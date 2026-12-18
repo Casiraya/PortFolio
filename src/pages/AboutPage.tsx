@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Database, Smartphone, Sparkles } from "lucide-react";
+import { Code2, Database, GraduationCap, MapPin, Smartphone, Sparkles } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
@@ -77,20 +77,55 @@ export function AboutPage() {
           style={{ animationDelay: "140ms" }}
           className="animate-card-in p-8 hover:-translate-y-1 lg:col-span-5"
         >
-          <Badge>// Academic Runtime</Badge>
-          <div className="mt-5 border-l-2 border-violet-400 pl-5">
-            <h3 className="text-xl font-extrabold text-[#1B1330]">
-              College of Computing Science
-            </h3>
-            <p className="mt-1 font-mono text-xs font-semibold text-violet-600">
-              Undergraduate Scholar
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-[#5B5275]">
-              Currently advancing my formal technical foundation. My academic
-              focus heavily revolves around rigorous computer architecture
-              (analyzing RAM variants like ECC/SRAM), database management
-              systems, and the ethical implementation of software in business
-              environments.
+          <Badge>// Educational Background</Badge>
+
+          <div className="mt-5 flex items-center gap-4">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-violet-200/80 bg-white p-1.5 shadow-sm ring-2 ring-violet-100">
+              <img
+                src="/assets/img/wmsu-logo.png"
+                alt="Western Mindanao State University official seal"
+                className="h-full w-full object-contain"
+              />
+            </div>
+            <div>
+              <h3 className="text-lg font-extrabold leading-snug text-[#1B1330]">
+                Western Mindanao State University
+              </h3>
+              <p className="mt-1 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-violet-600">
+                <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Undergraduate Scholar</span>
+              </p>
+              <p className="mt-0.5 inline-flex items-center gap-1 text-xs text-[#6E648A]">
+                <MapPin className="h-3 w-3" aria-hidden="true" />
+                <span>Zamboanga City</span>
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-5 flex flex-wrap gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-200/80 bg-violet-50 px-3 py-1 font-mono text-xs font-semibold text-violet-700">
+              <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
+              App Development
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-200/80 bg-violet-50 px-3 py-1 font-mono text-xs font-semibold text-violet-700">
+              <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
+              Computer Science
+            </span>
+          </div>
+
+          <div className="mt-5 border-l-2 border-violet-400 pl-4">
+            <p className="text-sm leading-relaxed text-[#5B5275]">
+              Advancing my technical foundation across{" "}
+              <strong className="font-semibold text-[#1B1330]">
+                App Development
+              </strong>{" "}
+              and{" "}
+              <strong className="font-semibold text-[#1B1330]">
+                Computer Science
+              </strong>
+              —focusing on native mobile architecture, computer systems
+              (ECC/SRAM), relational database management, and ethical software
+              engineering.
             </p>
           </div>
         </SpotlightCard>

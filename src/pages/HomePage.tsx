@@ -7,6 +7,7 @@ import {
   Copy,
   Database,
   FileCode2,
+  GraduationCap,
   Mail,
   MapPin,
   Smartphone,
@@ -425,6 +426,107 @@ export function HomePage() {
               </p>
             </SpotlightCard>
           </div>
+        </div>
+      </section>
+
+      {/* EDUCATIONAL BACKGROUND */}
+      <section className="py-12" aria-label="Educational background">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <Badge className="px-3.5 py-1">// Educational Background</Badge>
+              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#1B1330] sm:text-4xl">
+                Academic{" "}
+                <span className="font-serif font-normal italic text-violet-600">
+                  foundation
+                </span>{" "}
+                &amp; coursework
+              </h2>
+            </div>
+            <Link
+              to="/about"
+              className="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-white/90 px-5 py-2.5 text-sm font-bold text-[#1B1330] shadow-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-violet-400 hover:bg-violet-50 hover:text-violet-700"
+            >
+              Full Academic Profile
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <SpotlightCard
+            variant="featured"
+            spotlightSize={520}
+            className="rounded-[2rem] border-violet-200/80 bg-white/92 p-6 shadow-lg shadow-violet-900/5 sm:p-9"
+          >
+            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+              {/* University Identity & Official Seal */}
+              <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:items-center sm:text-left lg:col-span-6">
+                <div className="relative flex h-24 w-24 shrink-0 items-center justify-center rounded-full border border-violet-200/80 bg-white p-2 shadow-md shadow-violet-900/10 ring-4 ring-violet-100/70 sm:h-28 sm:w-28">
+                  <img
+                    src="/assets/img/wmsu-logo.png"
+                    alt="Western Mindanao State University official seal"
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+
+                <div>
+                  <div className="inline-flex items-center gap-1.5 rounded-full border border-violet-200/80 bg-violet-50 px-3 py-1 font-mono text-[11px] font-semibold text-violet-700">
+                    <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Undergraduate Scholar</span>
+                  </div>
+                  <h3 className="mt-2.5 text-xl font-extrabold tracking-tight text-[#1B1330] sm:text-2xl">
+                    Western Mindanao State University
+                  </h3>
+                  <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-[#6E648A] sm:text-sm">
+                    <MapPin className="h-3.5 w-3.5 text-violet-500" aria-hidden="true" />
+                    <span>Zamboanga City &bull; Est. 1904</span>
+                  </p>
+                </div>
+              </div>
+
+              {/* Courses Grid */}
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-6">
+                <SpotlightCard
+                  variant="subtle"
+                  spotlightSize={220}
+                  className="group rounded-2xl border-violet-200/70 bg-violet-50/70 p-5 shadow-none hover:-translate-y-0.5 hover:bg-white/95"
+                >
+                  <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-100 to-violet-200 text-violet-700 transition-all duration-300 group-hover:from-violet-500 group-hover:to-violet-600 group-hover:text-white">
+                    <Smartphone className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <span className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-violet-600">
+                    Course 01
+                  </span>
+                  <h4 className="mt-1 text-base font-extrabold text-[#1B1330]">
+                    App Development
+                  </h4>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#5B5275]">
+                    Native Android development with Kotlin, Android Studio, XML
+                    UI architecture, and mobile user experience.
+                  </p>
+                </SpotlightCard>
+
+                <SpotlightCard
+                  variant="subtle"
+                  spotlightSize={220}
+                  className="group rounded-2xl border-violet-200/70 bg-violet-50/70 p-5 shadow-none hover:-translate-y-0.5 hover:bg-white/95"
+                >
+                  <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-100 to-violet-200 text-violet-700 transition-all duration-300 group-hover:from-violet-500 group-hover:to-violet-600 group-hover:text-white">
+                    <Code2 className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <span className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-violet-600">
+                    Course 02
+                  </span>
+                  <h4 className="mt-1 text-base font-extrabold text-[#1B1330]">
+                    Computer Science
+                  </h4>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#5B5275]">
+                    Computer architecture, relational database management
+                    systems, algorithms, and software engineering principles.
+                  </p>
+                </SpotlightCard>
+              </div>
+            </div>
+          </SpotlightCard>
         </div>
       </section>
 
