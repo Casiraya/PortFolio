@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 
 export interface ModalProps {
@@ -17,6 +18,7 @@ export function Modal({ open, onClose, title, children, footer }: ModalProps) {
     if (!open) return;
 
     lastFocusedRef.current = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     const focusTimer = window.setTimeout(() => {
@@ -52,16 +54,16 @@ export function Modal({ open, onClose, title, children, footer }: ModalProps) {
     return () => {
       window.clearTimeout(focusTimer);
       document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "";
+      document.body.style.overflow = prevOverflow;
       lastFocusedRef.current?.focus();
     };
   }, [open, onClose]);
 
-  if (!open) return null;
+  if (!open || typeof document === "undefined") return null;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-[1100] flex items-center justify-center bg-[#1B1330]/45 p-4 backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-[2000] flex items-center justify-center overflow-y-auto bg-[#1B1330]/50 p-3 backdrop-blur-md sm:p-6"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -71,28 +73,36 @@ export function Modal({ open, onClose, title, children, footer }: ModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-dialog-title"
-        className="animate-card-in flex max-h-[90vh] w-full max-w-xl flex-col overflow-hidden rounded-3xl border border-violet-200/80 bg-white shadow-2xl shadow-violet-950/20"
+        className="animate-card-in relative my-auto flex max-h-[calc(100dvh-1.5rem)] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-violet-200/80 bg-white shadow-2xl shadow-violet-950/25 sm:max-h-[calc(100dvh-3rem)] sm:max-w-xl sm:rounded-3xl"
       >
-        <div className="flex items-center justify-between border-b border-violet-100 bg-violet-50/80 px-6 py-4">
-          <h2 id="modal-dialog-title" className="text-lg font-extrabold tracking-tight text-[#1B1330]">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-violet-100 bg-violet-50/85 px-4 py-3.5 sm:px-6 sm:py-4">
+          <h2
+            id="modal-dialog-title"
+            className="truncate text-base font-extrabold tracking-tight text-[#1B1330] sm:text-lg"
+          >
             {title}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-violet-200 bg-white text-[#5B5275] transition-all duration-200 hover:bg-violet-100 hover:text-violet-700"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-violet-200 bg-white text-[#5B5275] transition-all duration-200 hover:bg-violet-100 hover:text-violet-700 sm:h-9 sm:w-9"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
-        <div className="overflow-y-auto px-6 py-5">{children}</div>
+
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6 sm:py-5">
+          {children}
+        </div>
+
         {footer && (
-          <div className="flex items-center justify-end gap-2.5 border-t border-violet-100 bg-white px-6 py-4">
+          <div className="flex shrink-0 flex-wrap items-center justify-end gap-2.5 border-t border-violet-100 bg-white px-4 py-3.5 sm:px-6 sm:py-4">
             {footer}
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
